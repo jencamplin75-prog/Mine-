@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="title">
+  Welcome, {{ name }}!
+</h1>
+
+<div class="box">
+    <h2 class="subtitle">Add a New Card</h2>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="notification is-success">
+            {{ messages[0] }}
+        </div>
+    {% endif %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('main.add_card') }}" enctype="multipart/form-data">
+        <div class="field">
+            <div class="control">
+                <input class="input" type="text" name="card_name" placeholder="Card Name" required>
+            </div>
+        </div>
+        <div class="field">
+            <div class="control">
+                <input class="input" type="text" name="card_set" placeholder="Card Set" required>
+            </div>
+        </div>
+        <div class="field">
+            <div class="control">
+                <div class="file has-name is-fullwidth">
+                    <label class="file-label">
+                        <input class="file-input" type="file" name="photo" required>
+                        <span class="file-cta">
+                            <span class="file-icon">
+                                <i class="fas fa-upload"></i>
+                            </span>
+                            <span class="file-label">
+                                Choose a file…
+                            </span>
+                        </span>
+                        <span class="file-name">
+                            No file uploaded
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="field">
+            <div class="control">
+                <button class="button is-info">Add Card</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="box">
+    <h2 class="subtitle">Your Collection</h2>
+    <div class="columns is-multiline">
+        {% for card in cards %}
+        <div class="column is-one-quarter">
+            <div class="card">
+                <div class="card-image">
+                    <figure class="image is-4by3">
+                        <img src="{{ url_for('static', filename='uploads/' + card.photo) }}" alt="{{ card.name }}">
+                    </figure>
+                </div>
+                <div class="card-content">
+                    <div class="media">
+                        <div class="media-content">
+                            <p class="title is-4">{{ card.name }}</p>
+                            <p class="subtitle is-6">{{ card.card_set }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
